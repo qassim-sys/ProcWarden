@@ -19,7 +19,9 @@ int  config_load(const char *path);
 
 /* Drop all overrides → back to pure defaults (used on SIGHUP reload, Phase 5). */
 void config_reset(void);
-
+/* Configuration values can be accessed using
+ * the appropriate getter based on the value type.
+ */
 /* Typed getters: overrides win, then the defaults table, then the caller's
  * fallback (which should only matter for keys not yet in the table). */
 long        config_int(const char *key, long fallback);
